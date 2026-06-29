@@ -48,7 +48,8 @@
             <div class="form-card">
                 <h2>📋 Form Laporan</h2>
                 <p>Isi data dengan lengkap agar mudah ditemukan</p>
-                <form>
+                <p id="formError" class="form-error"></p>
+                <form id="formLaporan">
                     <div class="form-group">
                         <label for="tipe">TIPE LAPORAN *</label>
                         <select id="tipe" required>
@@ -64,8 +65,8 @@
                             <input type="text" id="nama" placeholder="Nama lengkap Anda" required>
                         </div>
                         <div class="form-group">
-                            <label for="nim">NIM *</label>
-                            <input type="text" id="nim" placeholder="Contoh: 241122026" required>
+                            <label for="nim">NIM</label>
+                            <input type="text" id="nim" placeholder="Contoh: 241122026 (Opsional)" required>
                         </div>
                     </div>
 
@@ -95,8 +96,8 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="barang">NAMA / DESKRISPSI BARANG *</label>
-                        <input type="text" id="barang" placeholder="Contoh: Laptop ASUS VivoBook warna abu-abu"
+                        <label for="barang">NAMA BARANG *</label>
+                        <input type="text" id="barang" placeholder="Contoh: Laptop ASUS VivoBook"
                             required>
                     </div>
 
@@ -121,7 +122,10 @@
                             placeholder="Contoh: ada stiker kucing, tali warna merah, nama tertulis di dalam... (opsional)"></textarea>
                     </div>
 
-                    <button type="submit" class="btn-submit">📋 Kirim Laporan</button>
+                    <div class="form-actions">
+                        <button type="submit" class="tbl btn-submit">📋 Kirim Laporan</button>
+                        <button type="reset" class="tbl btn-reset">🔄 Reset</button>
+                    </div>
                 </form>
             </div>
 
@@ -148,7 +152,7 @@
                     <strong>📞 Butuh Bantuan?</strong>
                     <p>Hubungi admin kemahasiswaan Mikroskil.</p>
                 </div>
-                <div style="text-align:center;margin-top:12px;">
+                <div style="text-align:center; margin-top:12px;">
                     <a href="daftar.html" class="btn-daftar">🔍 Lihat Daftar </a>
                 </div>
             </div>
