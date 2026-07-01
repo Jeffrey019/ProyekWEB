@@ -41,10 +41,61 @@
             </div>
         </section>
 
-        <section class="container">
-            <div>
-                <p><i>🚧Coming Soon - Tabel Daftar Barang akan tersedia pada tahap berikutnya</i></p>
+
+        <section class="section">
+            <div class="container">
+
+                <!-- STATS -->
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-val" id="s-total">0</div>
+                        <div class="stat-lbl">Total Laporan</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-val" id="s-hilang">0</div>
+                        <div class="stat-lbl">Total Hilang</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-val" id="s-temuan">0</div>
+                        <div class="stat-lbl">Total Temuan</div>
+                    </div>
+                </div>
             </div>
+        </section>
+
+        <!-- TABEL -->
+        <section class="container">
+
+            <div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Tipe</th>
+                                <th>Barang</th>
+                                <th>Kategori</th>
+                                <th>Lokasi</th>
+                                <th>Tanggal</th>
+                                <th>Pelapor</th>
+                                <th>No. HP</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Data diisi oleh JavaScript -->
+                        </tbody>
+
+                    </table>
+                </div>
+
+                <div id="emptyState" class="empty-state">
+                    <div class="e-ico">📭</div>
+                    <p>Tidak ada laporan. <a href="lapor.html" style="color: #3b82f6">Buat laporan →</a></p>
+                </div>
+
+            </div>
+
         </section>
 
     </main>
