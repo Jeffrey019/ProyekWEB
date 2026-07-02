@@ -160,3 +160,230 @@ function initFormLapor() {
         errorEl.style.display = 'none';
     });
 }
+
+// ===========================
+// TABEL RIWAYAT (daftar.html)
+// ===========================
+function renderTableDaftar() {
+    const tbody = document.getElementById('tableBody');
+    const emptyState = document.getElementById('emptyState');
+    const btnHapusSemua = document.getElementById('btnHapusSemua');
+    const btnReport = document.querySelector('.btn-report');
+    if (!tbody) return;
+
+    const listData = getData();
+
+    // MANIPULASI DOM (Menampilkan empty state jika memori kosong)
+    if (listData.length === 0) {
+        tbody.innerHTML = '';
+        if (emptyState) emptyState.style.display = 'block';
+        if (btnReport) btnReport.classList.add('hidden');
+        if (btnHapusSemua) btnHapusSemua.style.display = 'none';
+
+        // Tetap setel stats ke 0 jika data benar-benar kosong
+        if (document.getElementById('s-total')) document.getElementById('s-total').textContent = 0;
+        if (document.getElementById('s-hilang')) document.getElementById('s-hilang').textContent = 0;
+        if (document.getElementById('s-temuan')) document.getElementById('s-temuan').textContent = 0;
+        return;
+    }
+
+    if (emptyState) emptyState.style.display = 'none';
+    if (btnReport) btnReport.classList.remove('hidden');
+    if (btnHapusSemua) btnHapusSemua.style.display = 'block';
+
+
+    tbody.innerHTML = '';
+
+    let totalHilang = 0;
+    let totalTemuan = 0;
+
+    for (let i = 0; i < listData.length; i++) {
+        const item = listData[i];
+
+        if (item.tipe === 'Hilang') {
+            totalHilang++;
+        } else {
+            totalTemuan++;
+        }
+
+        const tr = document.createElement('tr');
+        let bgTipe = item.tipe === 'Hilang' ? '#fee2e2' : '#dcfce7';
+        let warnaTipe = item.tipe === 'Hilang' ? '#991b1b' : '#166534';
+
+        tr.innerHTML = `
+            <td class="col-num">${i + 1}</td>
+            <td>
+                <span class="col-type" style="background-color: ${bgTipe}; color: ${warnaTipe}">
+                    ${item.tipe}
+                </span>
+            </td>
+            <td>
+                <strong class="col-item">${item.barang}</strong>
+                <p class="col-desc">Ciri: ${item.ciri || '-'}</p>
+            </td>
+            <td>
+                <span class="col-category">${item.kategori}</span>
+            </td>
+            <td>📍 ${item.lokasi}</td>
+            <td class="col-date">${formatTanggal(item.tanggal)}</td>
+            
+            <td>
+                <strong class="col-name">${item.nama}</strong>
+                <p class="col-nim">NIM: ${item.nim || '-'}</p>
+            </td>
+            
+            <td class="col-phone">
+                    ${item.telepon}
+            </td>
+
+            <td >
+                <div class="btn-group-action">
+                    <button class="btn-edit" data-id="${item.id}">✏️ Edit</button>
+                    <button class="btn-hapus" data-id="${item.id}">🗑️ Hapus</button>
+                </div>
+            </td>
+
+        `;
+        tbody.appendChild(tr);
+    }
+
+    // Update angka statistik
+    if (document.getElementById('s-total')) document.getElementById('s-total').textContent = listData.length;
+    if (document.getElementById('s-hilang')) document.getElementById('s-hilang').textContent = totalHilang;
+    if (document.getElementById('s-temuan')) document.getElementById('s-temuan').textContent = totalTemuan;
+
+    // Event Listener Tombol Edit Per Baris
+    const btnEdit = document.querySelectorAll('.btn-edit');
+    btnEdit.forEach(function (tombol) {
+        tombol.addEventListener('click', function () {
+            const idTarget = this.getAttribute('data-id');
+            window.location.href = `lapor.html?edit=${idTarget}`;
+        });
+    });
+    
+    // Event Listener Tombol Hapus Per Baris
+    const btnHapus = document.querySelectorAll('.btn-hapus');
+    btnHapus.forEach(function (tombol) {
+        tombol.addEventListener('click', function () {
+            const idTarget = Number(this.getAttribute('data-id'));
+            if (confirm("Apakah Anda yakin ingin menghapus laporan barang ini?")) {
+                let currentData = getData();
+                currentData = currentData.filter(function (item) {
+                    return item.id !== idTarget;
+                });
+                saveData(currentData);
+                renderTableDaftar();
+                updateFooterCounter();
+            }
+        });
+    });
+}
+
+
+// =============================
+// FITUR PENCARIAN (daftar.html)
+// =============================
+function initSearchFilter() {
+    const inputSearch = document.getElementById('inputSearch');
+    const tbody = document.getElementById('tableBody');
+    const emptyState = document.getElementById('emptyState');
+
+    if (!inputSearch || !tbody) return;
+
+    // Hitung total data pertama kali saat halaman dimuat
+    updateFooterCounter();
+
+    // Event listener untuk mendeteksi setiap ketikan user di kolom pencarian
+    inputSearch.addEventListener('input', function () {
+        const kataKunci = this.value.toLowerCase();
+        const barisTabel = tbody.getElementsByTagName('tr');
+        let adaYangCocok = false;
+
+        // Proses Filter Baris Tabel
+        for (let i = 0; i < barisTabel.length; i++) {
+            const baris = barisTabel[i];
+            const teksBaris = baris.textContent.toLowerCase();
+
+            if (teksBaris.includes(kataKunci)) {
+                baris.style.display = '';
+                adaYangCocok = true;
+            } else {
+                baris.style.display = 'none';
+            }
+        }
+
+        // Perbarui angka di footer tabel sesuai hasil pencarian yang muncul
+        updateFooterCounter();
+
+        // Logika kontrol empty state asli
+        if (emptyState) {
+            if (kataKunci.length > 0 && !adaYangCocok) {
+                emptyState.style.display = 'block';
+            } else {
+                if (barisTabel.length === 0) {
+                    emptyState.style.display = 'block';
+                } else {
+                    emptyState.style.display = 'none';
+                }
+            }
+        }
+    });
+}
+
+
+// =========================================
+// FITUR UPDATE FOOTER COUNTER (daftar.html)
+// =========================================
+function updateFooterCounter() {
+    const tbody = document.getElementById('tableBody');
+    if (!tbody) return;
+
+    const barisTabel = tbody.getElementsByTagName('tr');
+    const totalBaris = barisTabel.length;
+    let totalLolosFilter = 0;
+
+    for (let i = 0; i < totalBaris; i++) {
+        if (barisTabel[i].style.display !== 'none') {
+            totalLolosFilter++;
+        }
+    }
+
+    if (document.getElementById('countFilter') && document.getElementById('countTotal')) {
+        document.getElementById('countFilter').textContent = totalLolosFilter;
+        document.getElementById('countTotal').textContent = totalBaris;
+    }
+}
+
+// ====================================
+// FITUR HAPUS SEMUA DATA (daftar.html)
+// ====================================
+function initDeleteAll() {
+    const btnHapusSemua = document.getElementById('btnHapusSemua');
+    if (!btnHapusSemua) return;
+
+    btnHapusSemua.addEventListener('click', function () {
+        if (confirm("🚨 Apakah Anda yakin ingin menghapus semua data?")) {
+
+            saveData([]);
+            renderTableDaftar();
+            updateFooterCounter();
+            alert("✅ Sukses! Semua data laporan telah dibersihkan.");
+        }
+    });
+}
+
+
+// ===================
+// INIT (Inisialisasi)
+// ===================
+document.addEventListener('DOMContentLoaded', function () {
+    if (document.getElementById('formLaporan')) {
+        initFormLapor();
+    }
+
+    if (document.getElementById('tableBody')) {
+        renderTableDaftar();
+        initSearchFilter();
+        initDeleteAll();
+    }
+});
