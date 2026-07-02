@@ -52,33 +52,33 @@
                 <form id="formLaporan">
                     <div class="form-group">
                         <label for="tipe">TIPE LAPORAN *</label>
-                        <select id="tipe" required>
+                        <select id="tipe">
                             <option value="">-- Pilih Tipe --</option>
-                            <option>😟 Barang Hilang</option>
-                            <option>🤲 Barang Temuan</option>
+                            <option value="Hilang">😟 Barang Hilang</option>
+                            <option value="Temuan">🤲 Barang Temuan</option>
                         </select>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
                             <label for="nama">NAMA PELAPOR *</label>
-                            <input type="text" id="nama" placeholder="Nama lengkap Anda" required>
+                            <input type="text" id="nama" placeholder="Nama lengkap Anda">
                         </div>
                         <div class="form-group">
                             <label for="nim">NIM</label>
-                            <input type="text" id="nim" placeholder="Contoh: 241122026 (Opsional)" required>
+                            <input type="text" id="nim" placeholder="Contoh: 241122026 (Opsional)">
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label for="telepon">NO. WHATSAPP *</label>
-                        <input type="tel" id="telepon" placeholder="08xxxxxxxxxx" required>
+                        <input type="tel" id="telepon" placeholder="08xxxxxxxxxx">
                     </div>
 
                     <div class="form-row">
                         <div class="form-group">
                             <label for="kategori">KATEGORI BARANG *</label>
-                            <select id="kategori" required>
+                            <select id="kategori">
                                 <option value="">-- Pilih --</option>
                                 <option>💻 Elektronik</option>
                                 <option>👜 Dompet & Tas</option>
@@ -91,28 +91,27 @@
                         </div>
                         <div class="form-group">
                             <label for="tanggal">TANGGAL KEJADIAN *</label>
-                            <input type="date" id="tanggal" required>
+                            <input type="date" id="tanggal">
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label for="barang">NAMA BARANG *</label>
-                        <input type="text" id="barang" placeholder="Contoh: Laptop ASUS VivoBook"
-                            required>
+                        <input type="text" id="barang" placeholder="Contoh: Laptop ASUS VivoBook">
                     </div>
 
                     <div class="form-group">
                         <label for="lokasi">LOKASI KEJADIAN *</label>
-                        <select id="lokasi" required>
+                        <select id="lokasi">
                             <option value="">-- Pilih Lokasi --</option>
-                            <option>🏫 Gedung A</option>
-                            <option>🏫 Gedung B</option>
-                            <option>🏫 Gedung C</option>
-                            <option>📚 Perpustakaan</option>
-                            <option>🍽️ Kantin</option>
-                            <option>🅿️ Area Parkir</option>
-                            <option>🚻 Toilet</option>
-                            <option>📍 Lokasi Lainnya</option>
+                            <option value="Gedung A">🏫 Gedung A</option>
+                            <option value="Gedung B">🏫 Gedung B</option>
+                            <option value="Gedung C">🏫 Gedung C</option>
+                            <option value="Perpustakaan">📚 Perpustakaan</option>
+                            <option value="Kantin">🍽️ Kantin</option>
+                            <option value="Area Parkir">🅿️ Area Parkir</option>
+                            <option value="Toilet">🚻 Toilet</option>
+                            <option value="Lokasi Lainnya">📍 Lokasi Lainnya</option>
                         </select>
                     </div>
 
@@ -166,7 +165,7 @@
         </div>
     </footer>
 
-
+    <script src="js/script.js"></script>
 </body>
 
 </html>
