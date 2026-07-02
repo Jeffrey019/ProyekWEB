@@ -65,6 +65,16 @@
 
         <!-- TABEL -->
         <section class="container">
+            <div class="toolbar">
+
+                <div class="search-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="inputSearch" placeholder="Cari berdasarkan nama barang atau pelapor...">
+                </div>
+
+                <a href="lapor.html" class="btn-report">+ Lapor Barang</a>
+
+            </div>
 
             <div>
                 <div class="table-wrap">
@@ -92,6 +102,16 @@
                 <div id="emptyState" class="empty-state">
                     <div class="e-ico">📭</div>
                     <p>Tidak ada laporan. <a href="lapor.html" style="color: #3b82f6">Buat laporan →</a></p>
+                </div>
+
+                <div class="tbl-footer">
+                    <div class="tbl-info">
+                        Menampilkan <strong id="countFilter">0</strong> dari <strong id="countTotal">0</strong> laporan
+                    </div>
+
+                    <button id="btnHapusSemua" class="btn-hapus-semua" style="display: none;">
+                        🗑️ Hapus Semua
+                    </button>
                 </div>
 
             </div>
