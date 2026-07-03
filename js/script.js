@@ -372,7 +372,6 @@ function initDeleteAll() {
     });
 }
 
-
 // ===================
 // INIT (Inisialisasi)
 // ===================
